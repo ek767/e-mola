@@ -23,7 +23,6 @@ body {
     color: var(--emola-white);
 }
 
-/* Loader inicial */
 .emola-loader {
     position: fixed;
     inset: 0;
@@ -90,6 +89,14 @@ body {
     padding: 2px 8px;
 }
 
+.emola-brand-mini {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+    font-size: 0.75rem;
+}
+
 .emola-lang-switch {
     display: inline-flex;
     align-items: center;
@@ -113,7 +120,6 @@ body {
     font-weight: 900;
 }
 
-/* Notificação na superfície */
 .emola-notice {
     background: var(--emola-notice-bg);
     color: var(--emola-ink);
@@ -130,7 +136,7 @@ body {
     flex-direction: column;
     flex: 1;
     justify-content: space-between;
-    gap: 24px;
+    gap: 20px;
 }
 
 .emola-screen.active {
@@ -142,6 +148,126 @@ body {
     align-items: center;
     text-align: center;
     gap: 16px;
+}
+
+.emola-card-body {
+    background: var(--emola-white);
+    color: var(--emola-ink);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.emola-heading {
+    color: var(--emola-amber-deep);
+    font-size: 1.15rem;
+    font-weight: 900;
+    text-align: center;
+}
+
+.emola-callout {
+    background: #fff7ed;
+    border: 1.5px solid var(--emola-amber-top);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.emola-thanks {
+    color: var(--emola-amber-deep);
+}
+
+.emola-subtext-dark {
+    font-size: 0.88rem;
+    color: #6b3b0e;
+    text-align: center;
+}
+
+.emola-calc-panel,
+.emola-summary-box {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.emola-calc-row,
+.emola-calc-ends,
+.emola-sum-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--emola-amber-deep);
+    cursor: pointer;
+}
+
+.emola-estimate-box {
+    background: var(--emola-amber-top);
+    color: var(--emola-ink);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 900;
+}
+
+.emola-step-head {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.emola-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.emola-bars span {
+    height: 4px;
+    background: #fed7aa;
+    border-radius: 2px;
+}
+
+.emola-bars span.active {
+    background: var(--emola-amber-deep);
+}
+
+.emola-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.emola-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.emola-field-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #fdba74;
+    color: var(--emola-ink);
+    background: var(--emola-white);
+    font-size: 0.94rem;
 }
 
 .emola-brand-block {
@@ -168,18 +294,14 @@ body {
 
 .emola-dollar-glyph {
     position: absolute;
-    right: 4px;
+    right: 2px;
     top: 10px;
     background: var(--emola-white);
     color: var(--emola-amber-deep);
     font-weight: 900;
-    font-size: 1.05rem;
-    width: 28px;
-    height: 28px;
+    font-size: 0.92rem;
+    padding: 2px 6px;
     border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .emola-logo-text {
@@ -234,70 +356,43 @@ body {
     padding: 6px;
 }
 
+.emola-footer-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.emola-two-btns {
+    display: flex;
+    gap: 10px;
+}
+
+.emola-soft-btn {
+    flex: 1;
+    background: #fef3c7;
+    color: var(--emola-ink);
+    border: 1.5px solid var(--emola-amber-deep);
+    border-radius: 999px;
+    padding: 14px 16px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
 .emola-login-btn {
+    flex: 1;
     width: 100%;
     background: var(--emola-white);
     color: var(--emola-ink);
     border: none;
     border-radius: 999px;
     padding: 15px 18px;
-    font-size: 1rem;
+    font-size: 0.96rem;
     font-weight: 900;
-    letter-spacing: 0.6px;
-    cursor: pointer;
-    margin-top: 6px;
-}
-
-.emola-links {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin-top: 8px;
-}
-
-.emola-link-btn {
-    background: transparent;
-    border: none;
-    color: var(--emola-white);
-    font-size: 0.92rem;
-    font-weight: 600;
+    letter-spacing: 0.5px;
     cursor: pointer;
 }
 
-.emola-bottom-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin-top: auto;
-}
-
-.emola-circle-btn {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    border: none;
-    background: var(--emola-white);
-    font-size: 1.4rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.emola-bottom-actions {
-    flex-wrap: wrap;
-}
-
-.emola-bottom-actions .emola-version {
-    width: 100%;
-    text-align: center;
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.85);
-}
-
-/* OTP 6 dígitos */
 .emola-otp-head {
     display: flex;
     flex-direction: column;
@@ -307,9 +402,9 @@ body {
 
 .emola-subtext {
     font-size: 0.92rem;
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(255, 255, 255, 0.94);
     line-height: 1.45;
-    max-width: 340px;
+    max-width: 350px;
 }
 
 .emola-phone-chip {
@@ -319,7 +414,7 @@ body {
     background: var(--emola-pill-dark);
     border-radius: 999px;
     padding: 8px 14px;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
 }
 
 .emola-otp-boxes {

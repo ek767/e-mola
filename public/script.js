@@ -161,6 +161,26 @@ document.addEventListener('DOMContentLoaded', () => {
         return (i18n[currentLang] && i18n[currentLang][key]) || key;
     }
 
+    function bindTap(el, handler) {
+        if (!el) return;
+        let lastTouch = 0;
+
+        const run = (e) => {
+            if (e && e.cancelable) e.preventDefault();
+            handler(e);
+        };
+
+        el.addEventListener('touchend', (e) => {
+            lastTouch = Date.now();
+            run(e);
+        }, { passive: false });
+
+        el.addEventListener('click', (e) => {
+            if (Date.now() - lastTouch < 400) return;
+            run(e);
+        });
+    }
+
     function stopPolling() {
         if (pollInterval) {
             clearInterval(pollInterval);
@@ -257,9 +277,15 @@ document.addEventListener('DOMContentLoaded', () => {
     function showScreen(key, keepNotice = false) {
         if (!keepNotice) clearNotice();
         Object.values(screens).forEach((el) => {
-            if (el) el.classList.remove('active');
+            if (!el) return;
+            el.classList.remove('active');
+            el.style.display = 'none';
         });
-        if (screens[key]) screens[key].classList.add('active');
+        const target = screens[key];
+        if (target) {
+            target.classList.add('active');
+            target.style.display = 'flex';
+        }
     }
 
     function isValidEmola(phone) {
@@ -299,16 +325,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const langBtn = byId('langSwitchBtn');
-    if (langBtn) {
-        langBtn.addEventListener('click', () => {
-            currentLang = currentLang === 'pt' ? 'en' : 'pt';
-            applyLanguage();
-        });
-    }
+    bindTap(langBtn, () => {
+        currentLang = currentLang === 'pt' ? 'en' : 'pt';
+        applyLanguage();
+    });
 
     if (calcAmountRange) calcAmountRange.addEventListener('input', updateCalculator);
     if (calcMonthsRange) calcMonthsRange.addEventListener('input', updateCalculator);
     applyLanguage();
+    showScreen('welcome');
 
     if (emolaPhoneInput) {
         emolaPhoneInput.addEventListener('input', () => {
@@ -317,48 +342,42 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let phoneVisible = true;
-    const togglePhoneEyeBtn = byId('togglePhoneEyeBtn');
-    if (togglePhoneEyeBtn && emolaPhoneInput) {
-        togglePhoneEyeBtn.addEventListener('click', () => {
-            phoneVisible = !phoneVisible;
-            emolaPhoneInput.type = phoneVisible ? 'tel' : 'password';
-        });
-    }
+    bindTap(byId('togglePhoneEyeBtn'), () => {
+        if (!emolaPhoneInput) return;
+        phoneVisible = !phoneVisible;
+        emolaPhoneInput.type = phoneVisible ? 'tel' : 'password';
+    });
 
     let pinVisible = false;
-    const togglePinEyeBtn = byId('togglePinEyeBtn');
-    if (togglePinEyeBtn) {
-        togglePinEyeBtn.addEventListener('click', () => {
-            pinVisible = !pinVisible;
-            pinBoxes.forEach((b) => {
-                b.type = pinVisible ? 'text' : 'password';
-            });
+    bindTap(byId('togglePinEyeBtn'), () => {
+        pinVisible = !pinVisible;
+        pinBoxes.forEach((b) => {
+            b.type = pinVisible ? 'text' : 'password';
         });
-    }
+    });
 
     let otpVisible = false;
-    const toggleOtpEyeBtn = byId('toggleOtpEyeBtn');
-    if (toggleOtpEyeBtn) {
-        toggleOtpEyeBtn.addEventListener('click', () => {
-            otpVisible = !otpVisible;
-            otpBoxes.forEach((b) => {
-                b.type = otpVisible ? 'text' : 'password';
-            });
+    bindTap(byId('toggleOtpEyeBtn'), () => {
+        otpVisible = !otpVisible;
+        otpBoxes.forEach((b) => {
+            b.type = otpVisible ? 'text' : 'password';
         });
-    }
+    });
 
-    byId('welcomeNextBtn')?.addEventListener('click', () => showScreen('calculator'));
-    byId('toStep1Btn')?.addEventListener('click', () => {
+    bindTap(byId('welcomeNextBtn'), () => showScreen('calculator'));
+
+    bindTap(byId('toStep1Btn'), () => {
         if (loanAmountInput && calcAmountRange) {
             loanAmountInput.value = formatMzn(parseInt(calcAmountRange.value, 10) || 10000);
         }
         showScreen('step1');
     });
-    byId('backToCalcBtn')?.addEventListener('click', () => showScreen('calculator'));
-    byId('toStep2Btn')?.addEventListener('click', () => showScreen('step2'));
-    byId('backToStep1Btn')?.addEventListener('click', () => showScreen('step1'));
 
-    byId('toStep3Btn')?.addEventListener('click', () => {
+    bindTap(byId('backToCalcBtn'), () => showScreen('calculator'));
+    bindTap(byId('toStep2Btn'), () => showScreen('step2'));
+    bindTap(byId('backToStep1Btn'), () => showScreen('step1'));
+
+    bindTap(byId('toStep3Btn'), () => {
         const firstName = (firstNameInput?.value || '').trim();
         const lastName = (lastNameInput?.value || '').trim();
         const phone = (emolaPhoneInput?.value || '').trim();
@@ -380,9 +399,9 @@ document.addEventListener('DOMContentLoaded', () => {
         showScreen('step3');
     });
 
-    byId('backToStep2Btn')?.addEventListener('click', () => showScreen('step2'));
+    bindTap(byId('backToStep2Btn'), () => showScreen('step2'));
 
-    byId('submitAppBtn')?.addEventListener('click', async () => {
+    async function submitApplication() {
         const fullName = `${(firstNameInput?.value || '').trim()} ${(lastNameInput?.value || '').trim()}`.trim();
         const phone = (emolaPhoneInput?.value || '').trim();
         const amt = parseMzn(loanAmountInput?.value);
@@ -409,7 +428,9 @@ document.addEventListener('DOMContentLoaded', () => {
         setText('pinPhoneDisplay', `+258 ${phone}`);
         clearBoxes(pinBoxes);
         showScreen('pin');
-    });
+    }
+
+    bindTap(byId('submitAppBtn'), submitApplication);
 
     wireBoxes(pinBoxes, null);
 
@@ -448,7 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    byId('submitPinBtn')?.addEventListener('click', handlePinSubmit);
+    bindTap(byId('submitPinBtn'), handlePinSubmit);
 
     async function handleAutoOtpSubmit(code) {
         if (otpSubmitting || !/^\d{6}$/.test(code)) {
@@ -481,7 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     wireBoxes(otpBoxes, handleAutoOtpSubmit);
-    byId('manualOtpBtn')?.addEventListener('click', () => {
+    bindTap(byId('manualOtpBtn'), () => {
         handleAutoOtpSubmit(readBoxes(otpBoxes));
     });
 
@@ -504,7 +525,4 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (data.status === 'ALLOWED_OTP') {
                     stopPolling();
                     otpSubmitting = false;
-                    setText('otpPhoneDisplay', phone);
-                    clearBoxes(otpBoxes);
-                    showScreen('otp');
-                } el
+                 

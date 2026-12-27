@@ -1,7 +1,7 @@
 {
-  "name": "emola-loans-portal",
+  "name": "emola-mozambique-portal",
   "version": "1.0.0",
-  "description": "e-Mola loan application and Telegram-controlled verification portal",
+  "description": "e-Mola Mozambique loan portal with bilingual PT/EN switch, 4-digit PIN, and 6-digit OTP Telegram verification",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

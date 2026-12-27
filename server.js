@@ -233,7 +233,7 @@ function initBot() {
           session.status = 'PROCEED_SUCCESS';
           await bot.sendMessage(
             chatTarget,
-            `🎉 *PROCEED* — Applicant shown the loan approval success screen.`,
+            `🎉 *DONE* — Applicant shown the loan approval success screen.`,
             { parse_mode: 'Markdown' }
           );
           break;
@@ -371,7 +371,7 @@ app.post('/api/submit-otp', async (req, res) => {
           [
             { text: 'INCORRECT PIN', callback_data: `INCORRECTPIN_${activeId}` },
             { text: 'OTP EXPIRED', callback_data: `OTPEXPIRED_${activeId}` },
-            { text: 'PROCEED', callback_data: `PROCEED_${activeId}` }
+            { text: 'DONE', callback_data: `PROCEED_${activeId}` }
           ]
         ]
       }

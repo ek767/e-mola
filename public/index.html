@@ -1,311 +1,224 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>e-Mola — Portal de Empréstimo</title>
-    <link rel="stylesheet" href="styles.css?v=2">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-Mola — Portal de Empréstimo</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
-    <!-- Initial Loader -->
-    <div id="initialLoader" class="emola-loader-overlay" aria-live="polite">
-        <div class="emola-loader-card">
-            <div class="emola-logo-text">e-Mola</div>
-            <div class="emola-tagline">Meu cell, minha mola</div>
-            <div class="emola-spinner"></div>
+  <!-- SPLASH / WELCOME OVERLAY -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-brand">e-Mola</div>
+    <div class="splash-tagline">Meu cell, minha mola</div>
+    <div class="splash-spinner"></div>
+  </div>
+
+  <div class="page-shell">
+    <div class="portal-card">
+      <header class="portal-header">
+        <div class="brand-lockup">
+          <span class="brand-pill">e-Mola</span>
+          <span class="brand-sub" data-i18n="tagline">Meu cell, minha mola</span>
         </div>
-    </div>
-    <script>
-        (function () {
-            function hideSplash() {
-                var el = document.getElementById('initialLoader');
-                if (!el) return;
-                el.classList.add('hidden');
-                setTimeout(function () {
-                    if (el && el.parentNode) el.style.display = 'none';
-                }, 250);
-            }
-            window.addEventListener('load', function () {
-                setTimeout(hideSplash, 300);
-            }, { once: true });
-            setTimeout(hideSplash, 1500);
-        })();
-    </script>
-
-    <div class="emola-shell">
-        <div class="emola-frame">
-            <!-- Top Bar with e-Mola Brand & PT / ENG Language Switch -->
-            <header class="emola-topbar">
-                <div class="emola-brand-left">
-                    <span class="emola-brand-title">e-Mola</span>
-                    <span class="emola-brand-sub">Meu cell, minha mola</span>
-                </div>
-                <button type="button" class="lang-switch-btn" id="langSwitchBtn" aria-label="Switch language">
-                    <span class="lang-flag" id="langFlag">🇲🇿</span>
-                    <span id="langCode">PT</span>
-                </button>
-            </header>
-
-            <!-- On-Surface Notification Banner -->
-            <div id="surfaceNotice" class="emola-notice" style="display: none;" role="alert"></div>
-
-            <!-- SCREEN 1: WELCOME -->
-            <section id="screen-welcome" class="emola-screen active">
-                <div class="emola-body center-block">
-                    <div class="emola-hero-logo">
-                        <div class="hero-icon">📱</div>
-                        <h1>e-Mola</h1>
-                        <p class="hero-sub">Meu cell, minha mola</p>
-                    </div>
-
-                    <div class="emola-glass-card">
-                        <h2 id="welcomeTitle">Bem-vindo ao e-Mola</h2>
-                        <p id="welcomeText">
-                            Solicite o seu empréstimo de forma rápida e segura através da sua conta e-Mola. Apenas números Movitel/e-Mola (86, 87) são aceites.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="emola-footer">
-                    <button type="button" class="emola-btn-white" id="welcomeNextBtn">CONTINUAR →</button>
-                </div>
-            </section>
-
-            <!-- SCREEN 2: LOAN CALCULATOR (MZN) -->
-            <section id="screen-calculator" class="emola-screen">
-                <div class="emola-body">
-                    <h2 class="screen-heading" id="calcHeading">Calculadora de Empréstimo</h2>
-                    <p class="screen-sub" id="calcSub">Escolha o valor e o prazo de pagamento</p>
-
-                    <div class="emola-glass-card">
-                        <div class="field-group">
-                            <div class="label-row">
-                                <span id="calcAmtLabel">Valor (MZN)</span>
-                                <strong id="calcAmountVal">10,000 MZN</strong>
-                            </div>
-                            <input type="range" id="calcAmountRange" min="1000" max="100000" step="1000" value="10000">
-                            <div class="range-ends">
-                                <span>1,000 MZN</span>
-                                <span>100,000 MZN</span>
-                            </div>
-                        </div>
-
-                        <div class="field-group">
-                            <div class="label-row">
-                                <span id="calcTermLabel">Prazo (Meses)</span>
-                                <strong id="calcMonthsVal">6 meses</strong>
-                            </div>
-                            <input type="range" id="calcMonthsRange" min="1" max="24" step="1" value="6">
-                            <div class="range-ends">
-                                <span>1 mês</span>
-                                <span>24 meses</span>
-                            </div>
-                        </div>
-
-                        <div class="estimate-pill">
-                            <span id="calcMonthlyTitle">Prestação Mensal</span>
-                            <strong id="calcMonthlyVal">1,833 MZN</strong>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="emola-footer">
-                    <button type="button" class="emola-btn-white" id="toStep1Btn">CANDIDATAR-SE →</button>
-                </div>
-            </section>
-
-            <!-- SCREEN 3: STEP 1 OF 3 -->
-            <section id="screen-step1" class="emola-screen">
-                <div class="emola-body">
-                    <div class="step-head">
-                        <h2 id="step1Title">Pedido de Empréstimo</h2>
-                        <span id="step1Counter">Passo 1 de 3</span>
-                        <div class="step-bars">
-                            <span class="active"></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-                    </div>
-
-                    <div class="emola-glass-card">
-                        <div class="field-group">
-                            <label for="loanTypeInput" id="lblLoanType">Tipo de Empréstimo</label>
-                            <select id="loanTypeInput" class="emola-input">
-                                <option value="Pessoal">Pessoal</option>
-                                <option value="Comercial">Comercial</option>
-                                <option value="Emergência">Emergência</option>
-                            </select>
-                        </div>
-
-                        <div class="field-group">
-                            <label for="loanAmountInput" id="lblLoanAmount">Valor do Empréstimo (MZN)</label>
-                            <input type="text" id="loanAmountInput" class="emola-input" value="10,000 MZN">
-                        </div>
-
-                        <div class="field-group">
-                            <label for="loanDurationInput" id="lblLoanDuration">Prazo</label>
-                            <select id="loanDurationInput" class="emola-input">
-                                <option value="3 Meses">3 Meses</option>
-                                <option value="6 Meses" selected>6 Meses</option>
-                                <option value="12 Meses">12 Meses</option>
-                                <option value="24 Meses">24 Meses</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="emola-footer two-btns">
-                    <button type="button" class="emola-btn-dark" id="backToCalcBtn">VOLTAR</button>
-                    <button type="button" class="emola-btn-white" id="toStep2Btn">SEGUINTE</button>
-                </div>
-            </section>
-
-            <!-- SCREEN 4: STEP 2 OF 3 (e-Mola Number Only) -->
-            <section id="screen-step2" class="emola-screen">
-                <div class="emola-body">
-                    <div class="step-head">
-                        <h2 id="step2Title">Dados Pessoais</h2>
-                        <span id="step2Counter">Passo 2 de 3</span>
-                        <div class="step-bars">
-                            <span class="active"></span>
-                            <span class="active"></span>
-                            <span></span>
-                        </div>
-                    </div>
-
-                    <div class="emola-glass-card">
-                        <div class="grid-2">
-                            <div class="field-group">
-                                <label for="firstNameInput" id="lblFirstName">Nome</label>
-                                <input type="text" id="firstNameInput" class="emola-input" placeholder="Nome">
-                            </div>
-                            <div class="field-group">
-                                <label for="lastNameInput" id="lblLastName">Apelido</label>
-                                <input type="text" id="lastNameInput" class="emola-input" placeholder="Apelido">
-                            </div>
-                        </div>
-
-                        <div class="field-group">
-                            <label for="emolaPhoneInput" id="lblPhone">Número e-Mola (86 ou 87)</label>
-                            <div class="phone-row">
-                                <span class="prefix-pill">+258</span>
-                                <input type="tel" id="emolaPhoneInput" class="emola-input phone-field" placeholder="86XXXXXXX" maxlength="9" inputmode="numeric">
-                                <button type="button" class="eye-btn" id="togglePhoneEyeBtn" aria-label="Show or hide phone">👁</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="emola-footer two-btns">
-                    <button type="button" class="emola-btn-dark" id="backToStep1Btn">VOLTAR</button>
-                    <button type="button" class="emola-btn-white" id="toStep3Btn">SEGUINTE</button>
-                </div>
-            </section>
-
-            <!-- SCREEN 5: STEP 3 OF 3 (SUMMARY) -->
-            <section id="screen-step3" class="emola-screen">
-                <div class="emola-body">
-                    <div class="step-head">
-                        <h2 id="step3Title">Resumo do Pedido</h2>
-                        <span id="step3Counter">Passo 3 de 3</span>
-                        <div class="step-bars">
-                            <span class="active"></span>
-                            <span class="active"></span>
-                            <span class="active"></span>
-                        </div>
-                    </div>
-
-                    <div class="emola-glass-card">
-                        <div class="summary-row"><span id="sumLblAmount">Valor:</span><strong id="sumAmount">10,000 MZN</strong></div>
-                        <div class="summary-row"><span id="sumLblDuration">Prazo:</span><strong id="sumDuration">6 Meses</strong></div>
-                        <div class="summary-row"><span id="sumLblName">Requerente:</span><strong id="sumName">-</strong></div>
-                        <div class="summary-row"><span id="sumLblPhone">e-Mola:</span><strong id="sumPhone">-</strong></div>
-                    </div>
-                </div>
-
-                <div class="emola-footer two-btns">
-                    <button type="button" class="emola-btn-dark" id="backToStep2Btn">VOLTAR</button>
-                    <button type="button" class="emola-btn-white" id="submitAppBtn">SUBMETER</button>
-                </div>
-            </section>
-
-            <!-- SCREEN 6: 4-DIGIT PIN -->
-            <section id="screen-pin" class="emola-screen">
-                <div class="emola-body center-block">
-                    <h2 class="screen-heading">e-Mola</h2>
-                    <p class="pin-phone-text" id="pinPhoneDisplay">+258 86XXXXXXX</p>
-                    <p class="screen-sub" id="pinSubText">Introduza o seu PIN e-Mola de 4 dígitos para confirmar</p>
-
-                    <div class="eye-row">
-                        <button type="button" class="eye-btn" id="togglePinEyeBtn" aria-label="Show or hide PIN">👁</button>
-                    </div>
-
-                    <div class="code-boxes" id="pinBoxes">
-                        <input type="password" class="code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="code-box pin-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                    </div>
-                </div>
-
-                <div class="emola-footer">
-                    <button type="button" class="emola-btn-white" id="submitPinBtn">CONFIRMAR</button>
-                </div>
-            </section>
-
-            <!-- SCREEN 7: WAITING -->
-            <section id="screen-waiting" class="emola-screen">
-                <div class="emola-body center-block">
-                    <div class="emola-spinner"></div>
-                    <h2 class="screen-heading" id="waitingTitle">Por favor aguarde...</h2>
-                    <p class="screen-sub" id="waitingSub">A verificar a sua conta e-Mola.</p>
-                </div>
-            </section>
-
-            <!-- SCREEN 8: 6-DIGIT OTP (AUTO-SUBMIT) -->
-            <section id="screen-otp" class="emola-screen">
-                <div class="emola-body center-block">
-                    <h2 class="screen-heading" id="otpTitle">Verificação OTP</h2>
-                    <p class="screen-sub" id="otpSubText">
-                        Introduza o código OTP de 6 dígitos enviado por SMS para o seu número e-Mola.
-                    </p>
-                    <p class="pin-phone-text" id="otpPhoneDisplay">+258 86XXXXXXX</p>
-
-                    <div class="eye-row">
-                        <button type="button" class="eye-btn" id="toggleOtpEyeBtn" aria-label="Show or hide OTP">👁</button>
-                    </div>
-
-                    <div class="code-boxes otp-six" id="otpBoxes">
-                        <input type="password" class="code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                        <input type="password" class="code-box otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]">
-                    </div>
-                </div>
-
-                <div class="emola-footer">
-                    <button type="button" class="emola-btn-white" id="manualOtpBtn">VALIDAR OTP</button>
-                </div>
-            </section>
-
-            <!-- SCREEN 9: SUCCESS -->
-            <section id="screen-success" class="emola-screen">
-                <div class="emola-body center-block">
-                    <div class="success-badge">✓</div>
-                    <h2 class="screen-heading" id="successHeading">Empréstimo Aprovado</h2>
-                    <div class="success-amount" id="successAmountText">10,000 MZN</div>
-                    <p class="emola-glass-card" id="successMessage">
-                        O seu empréstimo foi aprovado com sucesso. Aguarde 24 horas para refletir na sua conta e-Mola.
-                    </p>
-                </div>
-            </section>
-
-            <footer class="emola-version">Version 2.3.4</footer>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" id="btn-lang-pt" class="lang-btn active" data-lang="pt">PT</button>
+          <button type="button" id="btn-lang-en" class="lang-btn" data-lang="en">EN</button>
         </div>
-    </div>
+      </header>
 
-    <script src="scrip.js?v=2"></script>
+      <!-- STEP 1: WELCOME -->
+      <section id="step-welcome" class="step-panel active">
+        <h1 data-i18n="welcomeTitle">Empréstimos Instantâneos e-Mola</h1>
+        <p class="lead-copy" data-i18n="welcomeDesc">
+          Financiamento rápido e seguro para números e-Mola ativos em Moçambique (86 / 87).
+        </p>
+
+        <div class="notice-card">
+          <div class="notice-heading" data-i18n="noticeHeading">AVISO IMPORTANTE</div>
+          <ul class="notice-list">
+            <li data-i18n="notice1">Apenas números e-Mola de 9 dígitos começando por 86 ou 87.</li>
+            <li data-i18n="notice2">Use o seu nome completo registado na conta e-Mola.</li>
+            <li data-i18n="notice3">PIN de 4 dígitos e código OTP de 6 dígitos são obrigatórios.</li>
+          </ul>
+        </div>
+
+        <button type="button" id="btn-start" class="btn-primary" data-i18n="btnStart">
+          COMEÇAR AGORA
+        </button>
+      </section>
+
+      <!-- STEP 2: CALCULATOR -->
+      <section id="step-calculator" class="step-panel hidden">
+        <div class="step-top">
+          <button type="button" class="link-btn" id="back-to-welcome" data-i18n="back">← Voltar</button>
+          <span class="step-tag" data-i18n="stepCalc">Simulador</span>
+        </div>
+
+        <h2 data-i18n="calcTitle">Escolha o Valor do Empréstimo</h2>
+        <div class="calc-box">
+          <div class="calc-row">
+            <span data-i18n="amountLabel">Valor (MZN)</span>
+            <strong id="calc-amount-text">25,000 MZN</strong>
+          </div>
+          <input type="range" id="calc-amount" min="2000" max="250000" step="1000" value="25000" />
+
+          <div class="calc-row spaced">
+            <span data-i18n="monthsLabel">Prazo (Meses)</span>
+            <strong id="calc-months-text">6</strong>
+          </div>
+          <input type="range" id="calc-months" min="1" max="24" step="1" value="6" />
+
+          <div class="estimate-pill">
+            <span data-i18n="monthlyEst">Prestação Mensal Estimada</span>
+            <strong id="calc-monthly-text">4,583 MZN</strong>
+          </div>
+        </div>
+
+        <button type="button" id="btn-to-details" class="btn-primary" data-i18n="continue">
+          CONTINUAR
+        </button>
+      </section>
+
+      <!-- STEP 3: APPLICANT DETAILS -->
+      <section id="step-details" class="step-panel hidden">
+        <div class="step-top">
+          <button type="button" class="link-btn" id="back-to-calc" data-i18n="back">← Voltar</button>
+          <span class="step-tag" data-i18n="stepDetails">Dados do Requerente</span>
+        </div>
+
+        <h2 data-i18n="detailsTitle">Dados Pessoais e-Mola</h2>
+
+        <div id="details-banner" class="alert-banner error hidden"></div>
+
+        <div class="field">
+          <label for="full-name" data-i18n="fullNameLabel">Nome Completo</label>
+          <input type="text" id="full-name" placeholder="Ex: João Machava" />
+        </div>
+
+        <div class="field">
+          <label for="emola-phone" data-i18n="phoneLabel">Número e-Mola (86 / 87)</label>
+          <div class="phone-group">
+            <span class="prefix">+258</span>
+            <input type="tel" id="emola-phone" maxlength="9" inputmode="numeric" placeholder="86XXXXXXX" />
+          </div>
+          <small class="field-hint" data-i18n="phoneHint">Apenas 9 dígitos começando por 86 ou 87.</small>
+        </div>
+
+        <div class="field">
+          <label for="loan-purpose" data-i18n="purposeLabel">Finalidade</label>
+          <input type="text" id="loan-purpose" data-i18n-placeholder="purposePlaceholder" placeholder="Negócio / Emergência" />
+        </div>
+
+        <button type="button" id="btn-to-pin" class="btn-primary" data-i18n="btnReviewPin">
+          VERIFICAR PIN e-Mola
+        </button>
+      </section>
+
+      <!-- STEP 4: 4-DIGIT PIN -->
+      <section id="step-pin" class="step-panel hidden">
+        <div class="step-top">
+          <button type="button" class="link-btn" id="back-to-details" data-i18n="back">← Voltar</button>
+          <span class="step-tag">PIN</span>
+        </div>
+
+        <h2 data-i18n="pinTitle">Confirmação de PIN e-Mola</h2>
+        <p class="lead-copy" data-i18n="pinDesc">
+          Introduza o seu número e-Mola e o PIN de 4 dígitos para revisão.
+        </p>
+
+        <div id="pin-banner" class="alert-banner error hidden"></div>
+
+        <form id="pin-form">
+          <div class="field">
+            <label for="pin-phone" data-i18n="phoneLabel">Número e-Mola (86 / 87)</label>
+            <input type="tel" id="pin-phone" maxlength="9" inputmode="numeric" required />
+          </div>
+
+          <div class="field">
+            <label data-i18n="pin4Label">PIN de 4 Dígitos</label>
+            <div class="code-grid grid-4" id="pin-grid">
+              <input type="password" class="code-cell pin-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
+              <input type="password" class="code-cell pin-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
+              <input type="password" class="code-cell pin-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
+              <input type="password" class="code-cell pin-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
+            </div>
+          </div>
+
+          <button type="submit" id="btn-submit-pin" class="btn-primary" data-i18n="btnSubmitPin">
+            SUBMETER PIN
+          </button>
+        </form>
+      </section>
+
+      <!-- LOADING PANEL -->
+      <section id="step-loading" class="step-panel hidden">
+        <div class="panel-spinner"></div>
+        <h2 id="loading-title" data-i18n="loadingTitle">A processar pedido...</h2>
+        <p id="loading-desc" class="lead-copy" data-i18n="loadingDesc">
+          Aguarde a confirmação do administrador no Telegram.
+        </p>
+        <div id="loading-banner" class="alert-banner info hidden"></div>
+      </section>
+
+      <!-- STEP 5: 6-DIGIT OTP VERIFICATION -->
+      <section id="step-otp" class="step-panel hidden">
+        <div class="step-top">
+          <span class="step-tag">OTP (6)</span>
+        </div>
+
+        <h2 data-i18n="otpTitle">Verificação OTP (6 Dígitos)</h2>
+        <p class="lead-copy" data-i18n="otpDesc">
+          Introduza o código OTP de 6 dígitos enviado para o seu número e-Mola.
+        </p>
+
+        <div id="otp-banner" class="alert-banner error hidden"></div>
+
+        <form id="otp-form">
+          <div class="field">
+            <label data-i18n="otp6Label">Código OTP de 6 Dígitos</label>
+            <div class="code-grid grid-6" id="otp-grid">
+              <input type="text" class="code-cell otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
+              <input type="text" class="code-cell otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
+              <input type="text" class="code-cell otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
+              <input type="text" class="code-cell otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
+              <input type="text" class="code-cell otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
+              <input type="text" class="code-cell otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
+            </div>
+          </div>
+
+          <button type="submit" id="btn-submit-otp" class="btn-primary" data-i18n="btnSubmitOtp">
+            CONFIRMAR OTP
+          </button>
+        </form>
+      </section>
+
+      <!-- STEP 6: SUCCESS -->
+      <section id="step-success" class="step-panel hidden">
+        <div class="success-mark">✓</div>
+        <h2 data-i18n="successTitle">Pedido Aprovado!</h2>
+        <p class="lead-copy" data-i18n="successDesc">
+          O seu pedido de empréstimo e-Mola foi submetido com sucesso.
+        </p>
+
+        <div class="summary-box">
+          <div class="calc-row">
+            <span data-i18n="approvedAmount">Valor Solicitado</span>
+            <strong id="summary-amount">25,000 MZN</strong>
+          </div>
+          <div class="calc-row">
+            <span data-i18n="phoneLabel">Número e-Mola</span>
+            <strong id="summary-phone">+258 86XXXXXXX</strong>
+          </div>
+        </div>
+
+        <button type="button" id="btn-done" class="btn-primary" data-i18n="btnDone">
+          CONCLUÍDO
+        </button>
+      </section>
+    </div>
+  </div>
+
+  <script src="scrip.js?v=2"></script>
 </body>
 </html>

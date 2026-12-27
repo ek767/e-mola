@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Mola — Meu cell, minha mola</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="pageLoader" class="emola-loader" aria-live="polite">
+        <div class="emola-spinner"></div>
+        <span id="loaderLabel">A carregar...</span>
+    </div>
+
+    <div class="emola-bg">
+        <div class="emola-shell">
+            <!-- Barra superior + interruptor PT / ENG -->
+            <header class="emola-topbar">
+                <button type="button" class="emola-back-btn" id="backBtn" aria-label="Voltar">‹</button>
+                <button type="button" class="emola-lang-switch" id="langSwitchBtn" type="button">
+                    <span id="langFlag">🇲🇿</span>
+                    <strong id="langCode">PT</strong>
+                    <span class="emola-switch-pill">PT / EN</span>
+                </button>
+            </header>
+
+            <!-- Notificação na superfície da página (nunca popup do navegador) -->
+            <div id="surfaceNotice" class="emola-notice" style="display: none;" role="alert"></div>
+
+            <!-- ECRÃ 1: LOGIN e-Mola -->
+            <section id="screen-login" class="emola-screen active">
+                <div class="emola-brand-block">
+                    <div class="emola-icon-box" aria-hidden="true">
+                        <div class="emola-phone-glyph">📱</div>
+                        <div class="emola-dollar-glyph">$</div>
+                    </div>
+                    <h1 class="emola-logo-text">e-Mola</h1>
+                    <p class="emola-tagline" id="taglineText">Meu cell, minha mola</p>
+                </div>
+
+                <div class="emola-form-stack">
+                    <div class="emola-pill-input-wrap">
+                        <input type="tel" id="phoneInput" class="emola-pill-input" placeholder="Digite o número e-Mola (86 / 87)" maxlength="10" inputmode="numeric">
+                        <button type="button" class="emola-eye-btn" id="togglePhoneEye" aria-label="Mostrar/Ocultar">👁</button>
+                    </div>
+
+                    <div class="emola-pill-input-wrap">
+                        <input type="password" id="pinInput" class="emola-pill-input" placeholder="PIN" maxlength="6" inputmode="numeric">
+                        <button type="button" class="emola-eye-btn" id="togglePinEye" aria-label="Mostrar/Ocultar PIN">👁</button>
+                    </div>
+
+                    <button type="button" class="emola-login-btn" id="loginBtn">ENTRAR</button>
+
+                    <div class="emola-links">
+                        <button type="button" class="emola-link-btn" id="forgotBtn">Esqueceu o PIN?</button>
+                        <button type="button" class="emola-link-btn" id="signupBtn">Criar conta</button>
+                    </div>
+                </div>
+
+                <div class="emola-bottom-actions">
+                    <button type="button" class="emola-circle-btn" id="locBtn" aria-label="Localização">📍</button>
+                    <button type="button" class="emola-circle-btn" id="guideBtn" aria-label="Guia">📖</button>
+                    <span class="emola-version">Version 2.3.4</span>
+                </div>
+            </section>
+
+            <!-- ECRÃ 2: ESPERA -->
+            <section id="screen-waiting" class="emola-screen emola-center">
+                <div class="emola-spinner"></div>
+                <h2 id="waitingTitle">A aguardar...</h2>
+                <p id="waitingSub" class="emola-subtext">A verificar os seus dados e-Mola.</p>
+            </section>
+
+            <!-- ECRÃ 3: OTP DE 6 DÍGITOS (AUTO-SUBMISSÃO) -->
+            <section id="screen-otp" class="emola-screen">
+                <div class="emola-otp-head">
+                    <h2 id="otpTitle">Verificação OTP</h2>
+                    <p id="otpSub" class="emola-subtext">
+                        Introduza o código OTP de 6 dígitos enviado para o seu número e-Mola.
+                    </p>
+                    <div class="emola-phone-chip">
+                        <span id="otpPhoneLabel">Número e-Mola:</span>
+                        <strong id="otpPhoneValue">086XXXXXXX</strong>
+                        <button type="button" class="emola-eye-btn" id="toggleOtpEye" aria-label="Mostrar/Ocultar OTP">👁</button>
+                    </div>
+                </div>
+
+                <div class="emola-otp-boxes" id="otpBoxes">
+                    <input type="password" class="emola-otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="emola-otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="emola-otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="emola-otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="emola-otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                    <input type="password" class="emola-otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                </div>
+
+                <button type="button" class="emola-login-btn" id="submitOtpBtn">CONFIRMAR OTP</button>
+            </section>
+
+            <!-- ECRÃ 4: SUCESSO -->
+            <section id="screen-success" class="emola-screen emola-center">
+                <div class="emola-success-badge">✓</div>
+                <h2 id="successTitle">Verificação Concluída</h2>
+                <p id="successSub" class="emola-subtext">
+                    A sua conta e-Mola foi confirmada com sucesso.
+                </p>
+                <button type="button" class="emola-login-btn" id="restartBtn">VOLTAR AO INÍCIO</button>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

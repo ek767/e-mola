@@ -4,7 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>e-Mola — Portal de Empréstimo</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <style>
+    /* Fallback so the splash never permanently traps the user if JS fails */
+    @keyframes autoHideSplash {
+      0%, 80% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    .splash-screen {
+      animation: autoHideSplash 2.5s ease forwards;
+    }
+  </style>
 </head>
 <body>
   <!-- SPLASH / WELCOME OVERLAY -->
@@ -219,6 +229,6 @@
     </div>
   </div>
 
-  <script src="scrip.js?v=2"></script>
+  <script src="scrip.js?v=3"></script>
 </body>
 </html>

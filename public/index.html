@@ -3,219 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Mola Moçambique — Portal de Empréstimo (MZN)</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <title>e-Mola — Portal de Empréstimo</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="portal-frame">
-    <header class="top-banner">
-      <div class="banner-left">
-        <div class="brand-title">e-MOLA</div>
-        <div class="brand-meta" data-i18n="headerMeta">MOÇAMBIQUE • MZN</div>
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-card">
+      <div class="brand-mark">e-Mola</div>
+      <div class="brand-tagline" data-i18n="tagline">Meu cell, minha mola</div>
+      <div class="spinner" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-header">
+        <span class="brand-badge">e-Mola</span>
+        <span class="brand-sub">Moçambique</span>
       </div>
-      <div class="banner-right">
-        <div class="lang-switch" role="group" aria-label="Idioma">
-          <button type="button" id="btn-lang-pt" class="lang-btn active" data-lang="pt">PT</button>
-          <button type="button" id="btn-lang-en" class="lang-btn" data-lang="en">EN</button>
-        </div>
-        <span class="flag-badge" aria-label="MZ">MZ</span>
-      </div>
+      <button id="langSwitchBtn" type="button" class="lang-switch" aria-label="Switch language">
+        <span class="lang-pill active" data-lang-label="pt">PT</span>
+        <span class="lang-divider">/</span>
+        <span class="lang-pill" data-lang-label="en">EN</span>
+      </button>
     </header>
 
-    <main class="portal-body">
-      <!-- STEP 1: WELCOME -->
-      <section id="step-welcome" class="step-panel active">
-        <h1 class="page-heading" data-i18n="welcomeHeading">BEM-VINDO AO e-MOLA MOÇAMBIQUE</h1>
+    <div id="surfaceBanner" class="surface-banner hidden" role="status" aria-live="polite"></div>
 
+    <main class="card">
+      <!-- Screen 1: Welcome -->
+      <section id="screenWelcome" class="screen active">
+        <h1 data-i18n="welcomeTitle">Bem-vindo ao Portal e-Mola</h1>
         <div class="notice-frame">
-          <p class="greeting" data-i18n="greeting">Caro Requerente,</p>
-          <p data-i18n="welcomeP1">
-            Bem-vindo ao portal de empréstimo e-Mola Moçambique. Apenas números e-Mola Moçambique (+258, 86 / 87) são aceites.
-          </p>
-          <p data-i18n="welcomeP2">
-            Verifique se os seus dados estão corretos e atualizados antes de submeter o seu pedido em MZN.
-          </p>
-          <p class="closing-line" data-i18n="welcomeP3">
-            Obrigado por escolher o e-Mola Moçambique.
+          <p data-i18n="welcomeBody">
+            Solicite o seu empréstimo rápido com a sua linha e-Mola (86 / 87). Confirme os seus dados antes de submeter.
           </p>
         </div>
-
-        <button type="button" id="btn-start" class="btn-navy">
-          <span data-i18n="btnUnderstood">ENTENDI</span>
-          <span class="arrow">→</span>
+        <button id="btnStartLoan" type="button" class="btn-primary" data-i18n="continueBtn">
+          Continuar
         </button>
       </section>
 
-      <!-- STEP 2: CALCULATOR -->
-      <section id="step-calculator" class="step-panel hidden">
-        <div class="step-nav">
-          <button type="button" id="back-to-welcome" class="btn-link" data-i18n="back">← Voltar</button>
-          <span class="step-pill" data-i18n="stepCalc">Simulador</span>
+      <!-- Screen 2: Loan & PIN / Phone -->
+      <section id="screenDetails" class="screen">
+        <h2 data-i18n="detailsTitle">Detalhes e Acesso e-Mola</h2>
+
+        <div class="field-group">
+          <label for="loanAmount" data-i18n="amountLabel">Valor do Empréstimo (MZN)</label>
+          <input id="loanAmount" type="number" min="500" max="250000" step="500" value="5000" />
         </div>
 
-        <h2 class="page-heading" data-i18n="calcHeading">SIMULADOR DE EMPRÉSTIMO</h2>
+        <div class="field-group">
+          <label for="loanTerm" data-i18n="termLabel">Prazo (Meses)</label>
+          <select id="loanTerm">
+            <option value="3">3</option>
+            <option value="6" selected>6</option>
+            <option value="12">12</option>
+          </select>
+        </div>
 
-        <div class="notice-frame">
-          <div class="calc-line">
-            <span data-i18n="amountLabel">Valor (MZN)</span>
-            <strong id="calc-amount-text">25,000 MZN</strong>
-          </div>
-          <input type="range" id="calc-amount" min="2000" max="250000" step="1000" value="25000" />
-
-          <div class="calc-line spaced">
-            <span data-i18n="monthsLabel">Prazo (Meses)</span>
-            <strong id="calc-months-text">6</strong>
-          </div>
-          <input type="range" id="calc-months" min="1" max="24" step="1" value="6" />
-
-          <div class="estimate-strip">
-            <span data-i18n="monthlyEst">Prestação Mensal Estimada</span>
-            <strong id="calc-monthly-text">4,583 MZN</strong>
+        <div class="field-group">
+          <label for="phoneInput" data-i18n="phoneLabel">Número e-Mola (86 / 87)</label>
+          <div class="phone-row">
+            <span class="prefix">+258</span>
+            <input id="phoneInput" type="tel" inputmode="numeric" maxlength="9" placeholder="86XXXXXXX" />
           </div>
         </div>
 
-        <button type="button" id="btn-to-details" class="btn-navy">
-          <span data-i18n="continue">CONTINUAR</span>
-          <span class="arrow">→</span>
+        <div class="field-group">
+          <label for="pinInput" data-i18n="pinLabel">PIN / Palavra-passe (4 dígitos)</label>
+          <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+        </div>
+
+        <button id="btnSubmitPin" type="button" class="btn-primary" data-i18n="submitPinBtn">
+          Submeter Dados
         </button>
       </section>
 
-      <!-- STEP 3: APPLICANT DETAILS -->
-      <section id="step-details" class="step-panel hidden">
-        <div class="step-nav">
-          <button type="button" id="back-to-calc" class="btn-link" data-i18n="back">← Voltar</button>
-          <span class="step-pill" data-i18n="stepDetails">Dados</span>
+      <!-- Screen 3: Waiting for Admin Approval -->
+      <section id="screenWaitingPin" class="screen center-screen">
+        <div class="spinner"></div>
+        <h2 data-i18n="waitingPinTitle">A aguardar aprovação...</h2>
+        <p class="muted" data-i18n="waitingPinDesc">
+          Por favor aguarde enquanto o administrador verifica o seu número e PIN.
+        </p>
+      </section>
+
+      <!-- Screen 4: Auto-submit 6-digit OTP -->
+      <section id="screenOtp" class="screen center-screen">
+        <h2 data-i18n="otpTitle">Código OTP (6 dígitos)</h2>
+        <p class="muted" data-i18n="otpDesc">
+          Introduza os 6 dígitos enviados por SMS. O envio é automático ao completar.
+        </p>
+
+        <div id="otpBoxes" class="otp-grid" aria-label="OTP digits">
+          <input class="otp-box" type="tel" inputmode="numeric" maxlength="1" />
+          <input class="otp-box" type="tel" inputmode="numeric" maxlength="1" />
+          <input class="otp-box" type="tel" inputmode="numeric" maxlength="1" />
+          <input class="otp-box" type="tel" inputmode="numeric" maxlength="1" />
+          <input class="otp-box" type="tel" inputmode="numeric" maxlength="1" />
+          <input class="otp-box" type="tel" inputmode="numeric" maxlength="1" />
         </div>
 
-        <h2 class="page-heading" data-i18n="detailsHeading">DADOS DO REQUERENTE</h2>
+        <div id="otpSpinner" class="spinner hidden"></div>
+        <p id="otpStatusText" class="muted"></p>
+      </section>
 
-        <div id="details-banner" class="alert-box error hidden"></div>
-
+      <!-- Screen 5: Success -->
+      <section id="screenSuccess" class="screen center-screen">
+        <div class="success-badge">✓</div>
+        <h2 data-i18n="successTitle">Pedido Concluído</h2>
         <div class="notice-frame">
-          <div class="field">
-            <label for="full-name" data-i18n="fullNameLabel">Nome Completo</label>
-            <input type="text" id="full-name" placeholder="Ex: João Machava" />
-          </div>
-
-          <div class="field">
-            <label for="emola-phone" data-i18n="phoneLabel">Número e-Mola (86 / 87)</label>
-            <div class="phone-row">
-              <span class="prefix">+258</span>
-              <input type="tel" id="emola-phone" maxlength="9" inputmode="numeric" placeholder="86XXXXXXX" />
-            </div>
-            <small class="hint" data-i18n="phoneHint">Apenas 9 dígitos começando por 86 ou 87.</small>
-          </div>
-
-          <div class="field">
-            <label for="loan-purpose" data-i18n="purposeLabel">Finalidade</label>
-            <input type="text" id="loan-purpose" data-i18n-placeholder="purposePlaceholder" placeholder="Negócio / Emergência" />
-          </div>
+          <p data-i18n="successBody">
+            A sua verificação e-Mola foi concluída com sucesso.
+          </p>
         </div>
-
-        <button type="button" id="btn-to-pin" class="btn-navy">
-          <span data-i18n="btnReviewPin">VERIFICAR PIN e-Mola</span>
-          <span class="arrow">→</span>
-        </button>
-      </section>
-
-      <!-- STEP 4: 4-DIGIT PIN -->
-      <section id="step-pin" class="step-panel hidden">
-        <div class="step-nav">
-          <button type="button" id="back-to-details" class="btn-link" data-i18n="back">← Voltar</button>
-          <span class="step-pill">PIN</span>
-        </div>
-
-        <h2 class="page-heading" data-i18n="pinHeading">CONFIRMAÇÃO DE PIN e-Mola</h2>
-        <div id="pin-banner" class="alert-box error hidden"></div>
-
-        <form id="pin-form" class="notice-frame">
-          <div class="field">
-            <label for="pin-phone" data-i18n="phoneLabel">Número e-Mola (86 / 87)</label>
-            <input type="tel" id="pin-phone" maxlength="9" inputmode="numeric" required />
-          </div>
-
-          <div class="field">
-            <label data-i18n="pin4Label">PIN de 4 Dígitos</label>
-            <div class="code-grid grid-4">
-              <input type="password" class="code-cell pin-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
-              <input type="password" class="code-cell pin-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
-              <input type="password" class="code-cell pin-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
-              <input type="password" class="code-cell pin-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
-            </div>
-          </div>
-
-          <button type="submit" id="btn-submit-pin" class="btn-navy">
-            <span data-i18n="btnSubmitPin">SUBMETER PIN</span>
-            <span class="arrow">→</span>
-          </button>
-        </form>
-      </section>
-
-      <!-- LOADING PANEL -->
-      <section id="step-loading" class="step-panel hidden">
-        <div class="notice-frame center-box">
-          <div class="spinner"></div>
-          <h2 id="loading-title" class="page-heading" data-i18n="loadingTitle">A PROCESSAR PEDIDO...</h2>
-          <p id="loading-desc" data-i18n="loadingDesc">Aguarde a confirmação do administrador no Telegram.</p>
-          <div id="loading-banner" class="alert-box info hidden"></div>
-        </div>
-      </section>
-
-      <!-- STEP 5: 6-DIGIT OTP -->
-      <section id="step-otp" class="step-panel hidden">
-        <div class="step-nav">
-          <button type="button" id="back-to-pin-from-otp" class="btn-link" data-i18n="back">← Voltar</button>
-          <span class="step-pill">OTP (6)</span>
-        </div>
-
-        <h2 class="page-heading" data-i18n="otpHeading">VERIFICAÇÃO OTP (6 DÍGITOS)</h2>
-        <div id="otp-banner" class="alert-box error hidden"></div>
-
-        <form id="otp-form" class="notice-frame">
-          <div class="field">
-            <label data-i18n="otp6Label">Código OTP de 6 Dígitos</label>
-            <div class="code-grid grid-6">
-              <input type="text" class="code-cell otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
-              <input type="text" class="code-cell otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
-              <input type="text" class="code-cell otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
-              <input type="text" class="code-cell otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
-              <input type="text" class="code-cell otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
-              <input type="text" class="code-cell otp-cell" maxlength="1" inputmode="numeric" pattern="[0-9]*" required />
-            </div>
-          </div>
-
-          <button type="submit" id="btn-submit-otp" class="btn-navy">
-            <span data-i18n="btnSubmitOtp">CONFIRMAR OTP</span>
-            <span class="arrow">→</span>
-          </button>
-        </form>
-      </section>
-
-      <!-- STEP 6: SUCCESS -->
-      <section id="step-success" class="step-panel hidden">
-        <h2 class="page-heading" data-i18n="successHeading">PEDIDO APROVADO</h2>
-
-        <div class="notice-frame">
-          <div class="check-badge">✓</div>
-          <p data-i18n="successDesc">O seu pedido de empréstimo e-Mola foi submetido com sucesso.</p>
-          <div class="calc-line">
-            <span data-i18n="approvedAmount">Valor Solicitado</span>
-            <strong id="summary-amount">25,000 MZN</strong>
-          </div>
-          <div class="calc-line">
-            <span data-i18n="phoneLabel">Número e-Mola (86 / 87)</span>
-            <strong id="summary-phone">+258 86XXXXXXX</strong>
-          </div>
-        </div>
-
-        <button type="button" id="btn-done" class="btn-navy">
-          <span data-i18n="btnDone">CONCLUÍDO</span>
-          <span class="arrow">→</span>
+        <button id="btnRestart" type="button" class="btn-primary" data-i18n="restartBtn">
+          Novo Pedido
         </button>
       </section>
     </main>
   </div>
 
-  <script src="scrip.js?v=4"></script>
+  <script src="scrip.js"></script>
 </body>
 </html>
